@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF в JPG Конвертер</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-file-pdf"></i> PDF в JPG Конвертер</h1>
+            <p class="subtitle">Конвертируйте PDF в высококачественные JPG изображения с поддержкой векторных и
+                растровых PDF</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="drop-zone" id="dropZone">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Перетащите PDF файл сюда</h3>
+                <p>Или нажмите для выбора файла</p>
+                <p>Поддерживаются многостраничные, векторные и растровые PDF</p>
+            </div>
+            <input type="file" id="pdfInput" class="file-input" accept=".pdf">
+            <button class="btn" onclick="document.getElementById('pdfInput').click()">
+                <i class="fas fa-file-import"></i> Выбрать PDF файл
+            </button>
+        </div>
+
+        <div class="settings" id="settings" style="display: none;">
+            <h2 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">
+                <i class="fas fa-cog"></i> Настройки конвертации
+            </h2>
+            <div class="settings-grid">
+                <div class="setting-group">
+                    <label><i class="fas fa-ruler"></i> Качество JPG</label>
+                    <input type="range" id="qualityRange" min="0.1" max="1" step="0.1" value="0.9">
+                    <div class="quality-display">
+                        <span>Низкое</span>
+                        <span id="qualityValue">0.9</span>
+                        <span>Высокое</span>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label><i class="fas fa-expand"></i> Масштаб</label>
+                    <select id="scaleSelect">
+                        <option value="1">Оригинал (1x)</option>
+                        <option value="1.5">Высокое (1.5x)</option>
+                        <option value="2">Очень высокое (2x)</option>
+                        <option value="3">Максимальное (3x)</option>
+                        <option value="4" selected>Ультра (4x)</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label><i class="fas fa-file-image"></i> Формат имен файлов</label>
+                    <select id="namingSelect">
+                        <option value="page">Страница 1, Страница 2...</option>
+                        <option value="original" selected>Имя файла_1, Имя файла_2...</option>
+                        <option value="timestamp">ДД-ММ-ГГГГ_1, ДД-ММ-ГГГГ_2...</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-section" id="previewSection">
+            <div class="pdf-info">
+                <div>
+                    <h3 id="pdfName"></h3>
+                    <p id="pdfDetails"></p>
+                </div>
+                <span class="format-tag" id="pdfTypeTag">Определяется...</span>
+            </div>
+
+            <div class="thumbnails" id="thumbnailsContainer">
+                <!-- Миниатюры будут добавлены здесь -->
+            </div>
+
+            <div class="controls">
+                <button class="btn" id="convertAllBtn">
+                    <i class="fas fa-download"></i> Конвертировать все страницы в ZIP
+                </button>
+                <button class="btn btn-secondary" id="convertSelectedBtn">
+                    <i class="fas fa-check-circle"></i> Конвертировать выбранные
+                </button>
+                <button class="btn btn-secondary" onclick="resetConverter()">
+                    <i class="fas fa-redo"></i> Новый файл
+                </button>
+            </div>
+        </div>
+
+        <div class="progress-container" id="progressContainer">
+            <div class="loading"></div>
+            <p class="status" id="statusText">Подготовка к конвертации...</p>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <p id="progressDetails">Обработано: 0 из 0 страниц</p>
+        </div>
+
+        <div class="error" id="errorMessage"></div>
+
+        <footer>
+            <p>Конвертер работает полностью в вашем браузере. Файлы никуда не загружаются.</p>
+            <p>Поддерживает многостраничные, векторные и растровые PDF файлы</p>
+            <p>© 2024 PDF to JPG Converter | Использует PDF.js, JSZip</p>
+        </footer>
+    </div>
+
+    <script src="assets/script.js"></script>
+</body>
+
+</html>
